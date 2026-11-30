@@ -560,6 +560,8 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, summary:focus-visible
     column-gap: 3.5rem;
   }
   details.q p { max-width: none; }
+  /* 2x2 (or any even count): close the bottom of both columns, not only :last-child */
+  .faq-list details.q:nth-last-child(-n+2) { border-bottom-width: 1px; border-bottom-style: solid; }
 }
 details.q {
   border-top: 1px solid var(--line);
@@ -828,6 +830,54 @@ details.q p { font-size: clamp(1rem, 1.15vw, 1.1rem); }
   margin: 0 0 clamp(1.8rem, 4vw, 3.2rem) !important;
 }
 .cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+
+
+/* Website text option, under the CTA phone number. Match existing type, colors, spacing. */
+.cta .text-optin {
+  max-width: 32rem;
+  margin: 0.45rem 0 0.25rem;
+}
+.cta .text-optin-links { white-space: nowrap; }
+.cta .text-optin-line {
+  margin: 0 0 0.5rem;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+.cta .text-optin-line a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  position: relative;
+}
+.cta .text-optin-line a:hover { opacity: 0.72; }
+.cta .text-optin-line a::before {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+.cta .text-optin-legal {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+.cta .text-optin-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.cta .text-optin-legal a:hover { opacity: 0.72; }
+.js .cta .text-optin-line { color: var(--dim, var(--muted)); }
+.js .cta .text-optin-legal { color: var(--dim, var(--quiet)); }
 
 /* With JS: one continuous wash driven by scroll (see mood() in index.html) */
 .js body.home { background: var(--bg, var(--night)); }
