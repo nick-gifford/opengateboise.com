@@ -888,6 +888,28 @@ details.q p { font-size: clamp(1rem, 1.15vw, 1.1rem); }
 .js details.q summary { color: var(--fg, var(--ink)); }
 .js details.q summary::after { color: var(--dim, var(--quiet)); }
 .js .cta .action-phone, .js .action-email { color: var(--dim, var(--muted)); }
+
+/* Homepage CTA: Call + email as equal dark pills. Call first (left / top). Phone under the pair. */
+.cta .action-group { align-items: flex-start; }
+.cta .cta-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 1.1rem;
+}
+.cta .cta-buttons .btn {
+  white-space: nowrap;
+}
+@media (max-width: 819px) {
+  .cta .action-group,
+  .cta .cta-buttons { width: 100%; }
+  .cta .cta-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem; /* 13.6px, above the 12px minimum */
+  }
+  .cta .cta-buttons .btn { width: 100%; }
+}
 .js .faq a { color: var(--fg, var(--ink)); }
 
 /* Big headings focus in a little slower, like picturestone's calm half */
