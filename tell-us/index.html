@@ -16,6 +16,8 @@
        and add class="enable-text" on <html> (so it also works without JS), then
        remove the disabled attribute from .text-only inputs. Apply sms-terms-text-enable.patch at the same time. */
     var ENABLE_TEXT = false;
+    /* Change this one line once the Apps Script Web app URL is known. */
+    var ENDPOINT = "https://script.google.com/macros/s/PLACEHOLDER/exec";
     document.documentElement.classList.add("js");
     if (ENABLE_TEXT) document.documentElement.classList.add("enable-text");
   </script>
@@ -48,14 +50,16 @@
     <div class="wrap intake">
       <div id="intake-wrap">
         <h1>Tell us about your house</h1>
-        <!-- MOCKUP ENDPOINT: placeholder only. On localhost the form shows the thank-you without sending anything.
-             Anywhere else, a PLACEHOLDER action shows the error message, so an unconfigured form can never look like it worked. -->
+        <!-- Form posts to window.ENDPOINT (set in <head>). Placeholder stays until the Web app URL is pasted there.
+             JS also copies ENDPOINT onto this action. On localhost a PLACEHOLDER URL still shows the thank-you without sending.
+             Anywhere else, PLACEHOLDER shows the error, so an unconfigured form can never look like it worked. -->
         <form id="intake" method="post" action="https://script.google.com/macros/s/PLACEHOLDER/exec">
           <div class="hp" aria-hidden="true">
             <label>Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
           </div>
           <input type="hidden" name="_ts" value="">
           <input type="hidden" name="page" value="https://opengateboise.com/tell-us/">
+          <input type="hidden" name="user_agent" value="">
 
           <div class="q-group">
             <label class="q-label" for="address">Property address <span class="req">required</span></label>
@@ -196,7 +200,10 @@
       var emailBox = document.getElementById("reveal-email"), email = document.getElementById("email");
       var smsBox = document.getElementById("reveal-sms"), sms = form.elements["sms_consent"];
       var contactGroup = document.getElementById("contact-group");
+      var ENDPOINT = window.ENDPOINT || form.getAttribute("action");
+      form.setAttribute("action", ENDPOINT);
       form.elements["_ts"].value = String(Date.now());
+      if (form.elements["user_agent"]) form.elements["user_agent"].value = navigator.userAgent || "";
       form.setAttribute("novalidate", "");
 
       function setTextFieldsEnabled(on) {
@@ -299,16 +306,22 @@
           firstInvalid.scrollIntoView({ block: "center", behavior: "smooth" });
           return;
         }
-        var action = form.getAttribute("action");
-        if (/PLACEHOLDER/.test(action)) {
+        if (/PLACEHOLDER/.test(ENDPOINT)) {
           if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) showDone(); else err.hidden = false;
           return;
         }
         var params = new URLSearchParams(new FormData(form));
         if (ENABLE_TEXT && method() === "Text" && !params.has("sms_consent")) params.set("sms_consent", "no");
         btn.disabled = true;
-        fetch(action, { method: "POST", body: params })
-          .then(function (r) { if (!r.ok) throw new Error("bad status"); showDone(); })
+        /* URL-encoded body + text/plain avoids a CORS preflight. mode no-cors: a resolved fetch is treated as success
+           because Apps Script does not return CORS headers (the response is opaque). Network failure shows the error line. */
+        fetch(ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: params.toString()
+        })
+          .then(function () { showDone(); })
           .catch(function () { err.hidden = false; })
           .then(function () { btn.disabled = false; });
       });
