@@ -16,8 +16,8 @@
        and add class="enable-text" on <html> (so it also works without JS), then
        remove the disabled attribute from .text-only inputs. Apply sms-terms-text-enable.patch at the same time. */
     var ENABLE_TEXT = false;
-    /* Change this one line once the Apps Script Web app URL is known. */
-    var ENDPOINT = "https://script.google.com/macros/s/PLACEHOLDER/exec";
+    /* Apps Script Web app (Execute as Me, Anyone). Swap this one line if the deployment URL changes. */
+    var ENDPOINT = "https://script.google.com/macros/s/AKfycbxUydUIOw2qm_JfEDTl_1Q9XQFUiiPl_JlVIVg5tqP-MY253ff85PsKwZxrVQLMm3INIQ/exec";
     document.documentElement.classList.add("js");
     if (ENABLE_TEXT) document.documentElement.classList.add("enable-text");
   </script>
@@ -50,10 +50,9 @@
     <div class="wrap intake">
       <div id="intake-wrap">
         <h1>Tell us about your house</h1>
-        <!-- Form posts to window.ENDPOINT (set in <head>). Placeholder stays until the Web app URL is pasted there.
-             JS also copies ENDPOINT onto this action. On localhost a PLACEHOLDER URL still shows the thank-you without sending.
-             Anywhere else, PLACEHOLDER shows the error, so an unconfigured form can never look like it worked. -->
-        <form id="intake" method="post" action="https://script.google.com/macros/s/PLACEHOLDER/exec">
+        <!-- Form posts to window.ENDPOINT (set in <head>). JS also copies ENDPOINT onto this action.
+             A URL still containing PLACEHOLDER would demo thank-you on localhost and show the error elsewhere. -->
+        <form id="intake" method="post" action="https://script.google.com/macros/s/AKfycbxUydUIOw2qm_JfEDTl_1Q9XQFUiiPl_JlVIVg5tqP-MY253ff85PsKwZxrVQLMm3INIQ/exec">
           <div class="hp" aria-hidden="true">
             <label>Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
           </div>
