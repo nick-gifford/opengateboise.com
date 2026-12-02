@@ -910,6 +910,27 @@ details.q p { font-size: clamp(1rem, 1.15vw, 1.1rem); }
   }
   .cta .cta-buttons .btn { width: 100%; }
 }
+
+/* Hero: same Call + Tell us pair as the bottom CTA. Call first; side by side on desktop, stacked on mobile. */
+.hero .action-group { align-items: flex-start; }
+.hero-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 1.1rem;
+}
+.hero-actions .btn { white-space: nowrap; }
+@media (max-width: 819px) {
+  .hero .action-group,
+  .hero-actions { width: 100%; }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+  .hero-actions .btn { width: 100%; }
+}
+
 .js .faq a { color: var(--fg, var(--ink)); }
 
 /* Big headings focus in a little slower, like picturestone's calm half */
