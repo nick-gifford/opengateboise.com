@@ -981,7 +981,9 @@ details.q p { font-size: clamp(1rem, 1.15vw, 1.1rem); }
   line-height: 1.35;
   color: var(--ink);
 }
-.intake .q-label .opt { font-weight: 400; color: var(--quiet); }
+.intake .q-label .opt,
+.intake .q-label .req { font-weight: 400; color: var(--quiet); }
+.intake .q-label .req { font-size: 0.82rem; letter-spacing: 0; margin-left: 0.15em; }
 .intake .field {
   display: block;
   width: 100%;
@@ -1000,6 +1002,16 @@ details.q p { font-size: clamp(1rem, 1.15vw, 1.1rem); }
 .intake textarea.field { min-height: 7rem; resize: vertical; }
 .intake .field::placeholder { color: #6b6b6f; opacity: 1; }
 .intake .field:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-color: var(--ink); }
+.intake .field.is-invalid { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.intake .field-error {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--quiet);
+}
+.intake .field-error[hidden] { display: none; }
+.intake fieldset.is-invalid .chips { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 16px; }
+html:not(.enable-text) .text-only { display: none !important; }
 
 .intake .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .intake .chip { position: relative; display: inline-flex; }
@@ -1048,6 +1060,10 @@ details.q p { font-size: clamp(1rem, 1.15vw, 1.1rem); }
 .intake .sms-legal {
   padding-top: 0.15rem;
   font-size: 0.82rem; line-height: 1.5; letter-spacing: 0; color: var(--quiet);
+}
+@media (max-width: 819px) {
+  /* CMO: never smaller than the current desktop size; bump slightly for readability. */
+  .intake .sms-legal { font-size: 0.88rem; }
 }
 .intake .sms-legal a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 .intake .text-optin-links { white-space: nowrap; }
