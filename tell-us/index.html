@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tell us about your house | Open Gate</title>
+  <meta name="description" content="Tell Open Gate about your house. A short form, and we reach out by call, text or email.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://opengateboise.com/tell-us/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-pill glass">
+        <a class="brand" href="../index.html">
+          <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect x="8" y="10" width="6" height="46" rx="1" fill="currentColor"/><rect x="50" y="10" width="6" height="46" rx="1" fill="currentColor"/><rect x="8" y="10" width="48" height="6" rx="1" fill="currentColor"/><path d="M16 20h16v32H16z" stroke="currentColor" stroke-width="3" fill="none"/><path d="M38 20l14-4v36l-14 4V20z" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+          Open Gate
+        </a>
+      <nav class="site-nav site-nav-desktop" aria-label="Primary">
+        <a href="../index.html#questions">Questions</a>
+        <a class="nav-call" href="tel:+12083610198" aria-label="Call (208) 361-0198">Call</a>
+      </nav>
+      <details class="nav-menu">
+        <summary>
+          <span class="menu-closed">Menu</span>
+          <span class="menu-open">Close menu</span>
+        </summary>
+        <nav class="nav-dropdown glass" aria-label="Primary">
+          <a href="../index.html#questions">Questions</a>
+          <a class="nav-call" href="tel:+12083610198" aria-label="Call (208) 361-0198">Call</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="content" class="page-main">
+    <div class="wrap intake">
+      <div id="intake-wrap">
+        <h1>Tell us about your house</h1>
+        <!-- MOCKUP ENDPOINT: placeholder only. On localhost the form shows the thank-you without sending anything.
+             Anywhere else, a PLACEHOLDER action shows the error message, so an unconfigured form can never look like it worked. -->
+        <form id="intake" method="post" action="https://script.google.com/macros/s/PLACEHOLDER/exec">
+          <div class="hp" aria-hidden="true">
+            <label>Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <input type="hidden" name="_ts" value="">
+          <input type="hidden" name="page" value="https://opengateboise.com/tell-us/">
+
+          <div class="q-group">
+            <label class="q-label" for="address">Property address</label>
+            <input class="field" id="address" name="address" type="text" required autocomplete="street-address" placeholder="123 Main St, Caldwell">
+          </div>
+
+          <fieldset class="q-group">
+            <legend class="q-label">What kind of home? <span class="opt">(optional)</span></legend>
+            <div class="chips">
+            <label class="chip"><input type="radio" name="home_type" value="Single-family"><span>Single-family</span></label>
+            <label class="chip"><input type="radio" name="home_type" value="Townhome or condo"><span>Townhome or condo</span></label>
+            <label class="chip"><input type="radio" name="home_type" value="Manufactured"><span>Manufactured</span></label>
+            <label class="chip"><input type="radio" name="home_type" value="Duplex or multi-unit"><span>Duplex or multi-unit</span></label>
+            <label class="chip"><input type="radio" name="home_type" value="Land"><span>Land</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q-group">
+            <legend class="q-label">Condition? <span class="opt">(optional)</span></legend>
+            <div class="chips">
+            <label class="chip"><input type="radio" name="condition" value="Move-in ready"><span>Move-in ready</span></label>
+            <label class="chip"><input type="radio" name="condition" value="Needs some updates"><span>Needs some updates</span></label>
+            <label class="chip"><input type="radio" name="condition" value="Needs major repairs"><span>Needs major repairs</span></label>
+            <label class="chip"><input type="radio" name="condition" value="Not sure"><span>Not sure</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q-group">
+            <legend class="q-label">How soon do you want to sell? <span class="opt">(optional)</span></legend>
+            <div class="chips">
+            <label class="chip"><input type="radio" name="timeline" value="ASAP (30 days or less)"><span>ASAP (30 days or less)</span></label>
+            <label class="chip"><input type="radio" name="timeline" value="1-3 months"><span>1-3 months</span></label>
+            <label class="chip"><input type="radio" name="timeline" value="3-6 months"><span>3-6 months</span></label>
+            <label class="chip"><input type="radio" name="timeline" value="Just exploring"><span>Just exploring</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q-group">
+            <legend class="q-label">What’s got you thinking about selling? <span class="opt">(optional)</span></legend>
+            <div class="chips">
+            <label class="chip"><input type="checkbox" name="reason" value="Moving"><span>Moving</span></label>
+            <label class="chip"><input type="checkbox" name="reason" value="Inherited it"><span>Inherited it</span></label>
+            <label class="chip"><input type="checkbox" name="reason" value="Behind on payments"><span>Behind on payments</span></label>
+            <label class="chip"><input type="checkbox" name="reason" value="Has tenants"><span>Has tenants</span></label>
+            <label class="chip"><input type="checkbox" name="reason" value="Tired of being a landlord"><span>Tired of being a landlord</span></label>
+            <label class="chip"><input type="checkbox" name="reason" value="Life change"><span>Life change</span></label>
+            <label class="chip"><input type="checkbox" name="reason" value="Downsizing"><span>Downsizing</span></label>
+            <label class="chip"><input type="checkbox" name="reason" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+
+          <div class="q-group">
+            <label class="q-label" for="first-name">First name</label>
+            <input class="field" id="first-name" name="first_name" type="text" required autocomplete="given-name">
+          </div>
+
+          <fieldset class="q-group">
+            <legend class="q-label">Best way to reach you?</legend>
+            <div class="chips">
+            <label class="chip"><input type="radio" name="contact_method" value="Call" required><span>Call</span></label>
+            <label class="chip"><input type="radio" name="contact_method" value="Text"><span>Text</span></label>
+            <label class="chip"><input type="radio" name="contact_method" value="Email"><span>Email</span></label>
+            </div>
+          </fieldset>
+
+          <div class="q-group reveal" id="reveal-phone">
+            <label class="q-label" for="phone">Phone number</label>
+            <input class="field" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
+          </div>
+
+          <div class="q-group reveal" id="reveal-email">
+            <label class="q-label" for="email">Email</label>
+            <input class="field" id="email" name="email" type="email" autocomplete="email">
+          </div>
+
+          <div class="q-group reveal" id="reveal-sms">
+            <label class="sms-check">
+              <input type="checkbox" name="sms_consent" value="yes">
+              <span class="box" aria-hidden="true"></span>
+              <span class="sms-legal">By texting, you agree to receive texts from Open Gate Holdings LLC about your inquiry. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase. <span class="text-optin-links"><a href="../sms-terms.html">SMS Terms</a> · <a href="../privacy.html">Privacy</a></span></span>
+            </label>
+          </div>
+
+          <div class="q-group">
+            <label class="q-label" for="notes">Anything else you want us to know? <span class="opt">(optional)</span></label>
+            <textarea class="field" id="notes" name="notes" rows="4" placeholder="Anything we should know? Repairs, tenants, timing..."></textarea>
+          </div>
+
+          <p class="intake-error" id="intake-error" role="alert" hidden>Sorry, that did not go through. Please call <a href="tel:+12083610198">(208)&nbsp;361-0198</a> or email <a href="mailto:hello@opengateboise.com">hello@opengateboise.com</a>.</p>
+
+          <div class="intake-submit">
+            <button class="btn btn-primary" type="submit">Send to Open Gate</button>
+          </div>
+          <p class="intake-privacy">We’ll only use this to get back to you about your house. We never sell your info. <a href="../privacy.html">Privacy</a></p>
+        </form>
+      </div>
+
+      <div id="intake-done" class="intake-done" role="status" tabindex="-1" hidden>
+        <p class="intake-thanks"><span id="thanks-name"></span>We got it. We’ll reach out soon, usually within one business day.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="legal-line">Open Gate Holdings LLC</p>
+      <p class="areas-line">We buy houses in <a href="../boise/">Boise</a>, <a href="../meridian/">Meridian</a>, <a href="../nampa/">Nampa</a>, <a href="../caldwell/">Caldwell</a>, Eagle, Kuna, Star, Garden City and Middleton.</p>
+      <p class="situations-line"><a href="../inherited-house/">Inherited house</a> · <a href="../house-needs-repairs/">House that needs work</a> · <a href="../rental-property/">Rental</a> · <a href="../divorce-or-relocation/">Divorce or a move</a></p>
+      <ul class="footer-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../sms-terms.html">SMS Terms</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="tel:+12083610198">(208) 361-0198</a></li>
+        <li><a href="mailto:hello@opengateboise.com">hello@opengateboise.com</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll("details.nav-menu[open]").forEach(function (d) { d.removeAttribute("open"); });
+    });
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById("intake");
+      var wrap = document.getElementById("intake-wrap");
+      var done = document.getElementById("intake-done");
+      var err = document.getElementById("intake-error");
+      var btn = form.querySelector("button[type=submit]");
+      var phoneBox = document.getElementById("reveal-phone"), phone = document.getElementById("phone");
+      var emailBox = document.getElementById("reveal-email"), email = document.getElementById("email");
+      var smsBox = document.getElementById("reveal-sms"), sms = form.elements["sms_consent"];
+      form.elements["_ts"].value = String(Date.now());
+
+      /* Reveal the field that matches the chosen contact method. Without JS everything stays visible and optional. */
+      function sync() {
+        var m = form.elements["contact_method"].value;
+        var needPhone = m === "Call" || m === "Text", needEmail = m === "Email", showSms = m === "Text";
+        phoneBox.hidden = !needPhone; phone.disabled = !needPhone; phone.required = needPhone;
+        emailBox.hidden = !needEmail; email.disabled = !needEmail; email.required = needEmail;
+        smsBox.hidden = !showSms; sms.disabled = !showSms; if (!showSms) sms.checked = false;
+      }
+      Array.prototype.forEach.call(form.elements["contact_method"], function (r) { r.addEventListener("change", sync); });
+      sync();
+
+      function showDone() {
+        document.getElementById("thanks-name").textContent = "Thanks, " + form.elements["first_name"].value.trim() + ". ";
+        wrap.hidden = true; done.hidden = false; done.focus(); window.scrollTo(0, 0);
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        err.hidden = true;
+        if (form.elements["_gotcha"].value) { showDone(); return; }          /* bot: pretend it worked, send nothing */
+        var action = form.getAttribute("action");
+        if (/PLACEHOLDER/.test(action)) {
+          /* Mockup only: demo the thank-you on localhost, never claim success anywhere else. */
+          if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) showDone(); else err.hidden = false;
+          return;
+        }
+        btn.disabled = true;
+        fetch(action, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+          .then(function (r) { if (!r.ok) throw new Error("bad status"); showDone(); })
+          .catch(function () { err.hidden = false; })
+          .then(function () { btn.disabled = false; });
+      });
+    })();
+  </script>
+</body>
+</html>
