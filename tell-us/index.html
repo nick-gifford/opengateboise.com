@@ -1,20 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="enable-text">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tell us about your house | Open Gate</title>
-  <meta name="description" content="Tell Open Gate about your house. A short form, and we reach out by call, text or email.">
+  <meta name="description" content="Tell Open Gate about your house. A short form so we can get back to you about your house.">
   <link rel="canonical" href="https://opengateboise.com/tell-us/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="stylesheet" href="../style.css">
   <script>
-    /* Launch: Call and Email only. To turn Text on later: set ENABLE_TEXT to true
-       and add class="enable-text" on <html> (so it also works without JS), then
-       remove the disabled attribute from .text-only inputs. Apply sms-terms-text-enable.patch at the same time. */
-    var ENABLE_TEXT = false;
+    /* LOCAL BRANCH ONLY (a2p/text-enable-2026-12-02). Do not push until Nick OKs it.
+       Text is on so the live page will match the A2P campaign at submission.
+       Until the campaign is approved, do not text form leads; call or email them.
+       If the campaign is rejected, revert ENABLE_TEXT and the SMS Terms changes the same day
+       (see /workspace/open-gate/a2p-campaign-2026-12-02/STAGING-AND-ROLLBACK.md).
+       AFTER approval, if the visitor chose Text and checked the box, append this sentence
+       to the thank-you: "We'll text you at the number you gave." Do not use that line before approval. */
+    var ENABLE_TEXT = true;
     /* Apps Script Web app (Execute as Me, Anyone). Swap this one line if the deployment URL changes. */
     var ENDPOINT = "https://script.google.com/macros/s/AKfycbxUydUIOw2qm_JfEDTl_1Q9XQFUiiPl_JlVIVg5tqP-MY253ff85PsKwZxrVQLMm3INIQ/exec";
     document.documentElement.classList.add("js");
@@ -120,7 +124,7 @@
             <legend class="q-label">Best way to reach you? <span class="req">required</span></legend>
             <div class="chips">
             <label class="chip"><input type="radio" name="contact_method" value="Call" required><span>Call</span></label>
-            <label class="chip text-only"><input type="radio" name="contact_method" value="Text" disabled><span>Text</span></label>
+            <label class="chip text-only"><input type="radio" name="contact_method" value="Text"><span>Text</span></label>
             <label class="chip"><input type="radio" name="contact_method" value="Email"><span>Email</span></label>
             </div>
             <p class="field-error" id="contact-error" hidden>Please choose how we should reach you.</p>
@@ -139,9 +143,9 @@
           </div>
 
           <div class="q-group reveal text-only" id="reveal-sms">
-            <input type="hidden" name="consent_text_version" value="2026-12-02-v1" disabled>
+            <input type="hidden" name="consent_text_version" value="2026-12-02-v1">
             <label class="sms-check">
-              <input type="checkbox" name="sms_consent" value="yes" disabled>
+              <input type="checkbox" name="sms_consent" value="yes">
               <span class="box" aria-hidden="true"></span>
               <span class="sms-legal">Yes, Open Gate Holdings LLC may text me at the number above about my property inquiry, including texts sent using automated technology. Consent is not required to sell or to get an offer. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="../sms-terms.html">SMS Terms</a> and <a href="../privacy.html">Privacy Policy</a>.</span>
             </label>
@@ -162,7 +166,9 @@
       </div>
 
       <div id="intake-done" class="intake-done" role="status" tabindex="-1" hidden>
-        <p class="intake-thanks"><span id="thanks-name"></span>We got it. We’ll reach out soon, usually within one business day.</p>
+        <!-- BEFORE approval (current): "Thanks, we got it. We'll be in touch soon."
+             AFTER approval, for Text + checked consent only, append: "We'll text you at the number you gave." -->
+        <p class="intake-thanks" id="intake-thanks-text">Thanks, we got it. We’ll be in touch soon.</p>
       </div>
     </div>
   </main>
@@ -290,7 +296,6 @@
       });
 
       function showDone() {
-        document.getElementById("thanks-name").textContent = "Thanks, " + form.elements["first_name"].value.trim() + ". ";
         wrap.hidden = true; done.hidden = false; done.focus(); window.scrollTo(0, 0);
       }
 
