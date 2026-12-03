@@ -166,8 +166,8 @@
       </div>
 
       <div id="intake-done" class="intake-done" role="status" tabindex="-1" hidden>
-        <!-- BEFORE approval (current): "Thanks, we got it. We'll be in touch soon."
-             AFTER approval, for Text + checked consent only, append: "We'll text you at the number you gave." -->
+        <!-- Text + checked consent: "Thanks, we got it. We'll text you at the number you gave."
+             Call, email, or Text without consent: "Thanks, we got it. We'll be in touch soon." -->
         <p class="intake-thanks" id="intake-thanks-text">Thanks, we got it. We’ll be in touch soon.</p>
       </div>
     </div>
@@ -296,6 +296,11 @@
       });
 
       function showDone() {
+        var thanks = document.getElementById("intake-thanks-text");
+        var textOptIn = ENABLE_TEXT && method() === "Text" && sms && sms.checked;
+        thanks.textContent = textOptIn
+          ? "Thanks, we got it. We’ll text you at the number you gave."
+          : "Thanks, we got it. We’ll be in touch soon.";
         wrap.hidden = true; done.hidden = false; done.focus(); window.scrollTo(0, 0);
       }
 
