@@ -931,6 +931,14 @@ details.q p { font-size: clamp(1rem, 1.15vw, 1.1rem); }
   .hero-actions .btn { width: 100%; }
 }
 
+/* Situation pages: same Call + Tell us pair as the homepage hero. On mobile the group fills the text column so the stacked pills match the hero's full-width pills. */
+@media (max-width: 819px) {
+  .page-main .page-cta.action-group {
+    display: flex;
+    width: 100%;
+  }
+}
+
 .js .faq a { color: var(--fg, var(--ink)); }
 
 /* Big headings focus in a little slower, like picturestone's calm half */
